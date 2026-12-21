@@ -1,469 +1,59 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="NUMATHCO: ecosistema de matemáticas recreativas para resolver, crear y compartir problemas.">
-  <meta name="theme-color" content="#172b4d">
-  <title>NUMATHCO | Matemáticas para explorar y crear</title>
-  <style>
-    :root{
-      --navy:#172b4d;--navy2:#203b63;--violet:#6554a4;--teal:#2f8f83;
-      --gold:#e5b84b;--paper:#f5f7fb;--white:#fff;--ink:#1d2939;
-      --muted:#667085;--line:#e1e7ef;--soft:#edf1f8;--radius:18px;
-      --shadow:0 12px 35px rgba(23,43,77,.09);--font:system-ui,-apple-system,"Segoe UI",sans-serif;
-      --fs:16px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;font-size:var(--fs);scroll-padding-top:90px}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.65}
-    a{color:inherit}
-    button,input,select,textarea{font:inherit}
-    button{cursor:pointer}
-    :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-    .skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px;z-index:99}
-    .skip:focus{left:8px}
-    .site-header{position:sticky;top:0;z-index:20;background:rgba(23,43,77,.97);color:#fff;box-shadow:0 3px 18px #172b4d22}
-    .nav-wrap{max-width:1180px;margin:auto;padding:0 22px;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:.08em;font-size:1.12rem}
-    .brand-mark{width:37px;height:37px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:1.25rem}
-    .nav-links{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-    .nav-links a{font-size:.88rem;text-decoration:none;padding:9px 11px;border-radius:9px;color:#e8edf5}
-    .nav-links a:hover,.nav-links a:focus-visible{background:#ffffff1a;color:#fff}
-    .menu-toggle{display:none;background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:9px;padding:8px 11px}
-    main{overflow:hidden}
-    .container{width:min(1120px,calc(100% - 40px));margin:auto}
-    .hero{background:linear-gradient(125deg,#172b4d 0%,#263e68 62%,#514982 100%);color:#fff;padding:76px 0 72px;position:relative}
-    .hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
-    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:45px;align-items:center;position:relative;z-index:1}
-    .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800;color:var(--gold)}
-    h1,h2,h3{line-height:1.2}
-    h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.5rem,5vw,4.6rem);margin:14px 0 18px;max-width:760px}
-    h2{font-family:Georgia,serif;color:var(--navy);font-size:clamp(1.9rem,3vw,2.7rem);font-weight:500;margin:0 0 14px}
-    h3{color:var(--navy);font-size:1.15rem;margin:0 0 9px}
-    p{margin:0 0 13px}
-    .hero .lead{font-size:1.16rem;color:#e3eaf5;max-width:670px}
-    .hero-card{background:#ffffff12;border:1px solid #ffffff35;border-radius:24px;padding:25px;backdrop-filter:blur(4px)}
-    .hero-card .equation{font-family:Georgia,serif;font-size:2.1rem;color:var(--gold);margin:8px 0}
-    .hero-card p{color:#e5ebf5}
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border-radius:11px;border:1px solid transparent;text-decoration:none;font-weight:750;transition:.18s ease}
-    .btn:hover{transform:translateY(-1px)}
-    .btn-primary{background:var(--gold);color:#172b4d}
-    .btn-light{background:#fff;color:var(--navy)}
-    .btn-outline{background:transparent;color:inherit;border-color:currentColor}
-    .btn-soft{background:#edf1f8;color:var(--navy)}
-    .section{padding:76px 0}
-    .section.alt{background:#fff}
-    .section-head{max-width:760px;margin-bottom:32px}
-    .section-head p{color:var(--muted);font-size:1.05rem}
-    .kicker{color:var(--teal);font-size:.76rem;text-transform:uppercase;letter-spacing:.15em;font-weight:850;margin-bottom:10px}
-    .principle{font-family:Georgia,serif;font-size:1.35rem;color:var(--navy);border-left:4px solid var(--gold);padding:10px 0 10px 18px;margin:25px 0}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .grid.two{grid-template-columns:repeat(2,1fr)}
-    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:var(--shadow)}
-    .card p{color:var(--muted)}
-    .card-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#edf1f8;color:var(--violet);font-size:1.3rem;margin-bottom:15px}
-    .tag{display:inline-block;background:#edf1f8;color:#344767;border-radius:30px;padding:4px 10px;font-size:.75rem;font-weight:750;margin:3px 3px 3px 0}
-    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}
-    .callout{border-radius:var(--radius);padding:23px;background:#eef5f3;border:1px solid #d5e9e3}
-    .callout strong{color:#21675f}
-    .universe-card{min-height:220px;position:relative;overflow:hidden}
-    .universe-card:after{content:attr(data-symbol);position:absolute;right:13px;bottom:-38px;font-family:Georgia,serif;font-size:8rem;color:#edf1f8;z-index:0}
-    .universe-card>*{position:relative;z-index:1}
-    .universe-card .domain{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:800}
-    .mode-card{border-top:5px solid var(--violet)}
-    .mode-card.student{border-top-color:var(--teal)}
-    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}
-    .step{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff}
-    .step b{display:block;color:var(--violet);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
-    .step span{font-weight:750;color:var(--navy)}
-    .demo{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
-    .demo-head{background:var(--navy);color:#fff;padding:17px 22px;display:flex;justify-content:space-between;gap:15px;align-items:center}
-    .demo-head small{color:#d8e1ee}
-    .demo-body{padding:24px}
-    .progress{height:8px;border-radius:20px;background:#e8edf4;overflow:hidden;margin:13px 0 20px}
-    .progress span{height:100%;display:block;background:var(--teal);width:25%;transition:width .25s}
-    .phase-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);font-weight:850}
-    .prompt-box{background:#f6f8fb;border-left:4px solid var(--gold);padding:16px 18px;border-radius:0 12px 12px 0;margin:15px 0}
-    .field{margin:14px 0}
-    label{display:block;font-weight:750;color:var(--navy);margin-bottom:6px}
-    input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink)}
-    textarea{min-height:105px;resize:vertical}
-    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .demo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-    .feedback{padding:13px 15px;border-radius:11px;background:#eef5f3;color:#205d56;margin-top:14px;min-height:48px}
-    .feedback.warn{background:#fff5df;color:#805b13}
-    .hidden{display:none!important}
-    .teacher-panel{background:#f6f8fb;border-radius:16px;padding:20px;border:1px solid var(--line)}
-    .json-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#172b4d;color:#e8edf5;border-radius:12px;padding:16px;font: .82rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:300px;overflow:auto}
-    .footer{background:#14243e;color:#e3eaf5;padding:42px 0}
-    .footer-grid{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
-    .footer p{color:#b9c6d9;max-width:650px}
-    .status{font-size:.75rem;padding:5px 9px;border-radius:30px;background:#fff2cf;color:#76530a;font-weight:800}
-    .small-note{font-size:.88rem;color:var(--muted)}
-    .list-clean{padding-left:20px;color:var(--muted)}
-    .list-clean li{margin:7px 0}
-    .access-tools{position:fixed;right:14px;bottom:14px;z-index:30;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:13px;padding:7px;display:flex;gap:5px}
-    .access-tools button{border:0;background:#edf1f8;color:var(--navy);border-radius:8px;padding:7px 9px;font-weight:800}
-    body.high-contrast{--paper:#000;--white:#000;--ink:#fff;--muted:#fff;--line:#fff;background:#000;color:#fff}
-    body.high-contrast .section.alt,body.high-contrast .card,body.high-contrast .demo,body.high-contrast .step,body.high-contrast .teacher-panel{background:#000;color:#fff;border-color:#fff}
-    body.high-contrast h2,body.high-contrast h3,body.high-contrast label{color:#fff}
-    body.high-contrast .card p,body.high-contrast .section-head p,body.high-contrast .small-note{color:#fff}
-    body.high-contrast .prompt-box,body.high-contrast .callout{background:#111;color:#fff;border-color:#ffdf66}
-    body.high-contrast input,body.high-contrast textarea,body.high-contrast select{background:#000;color:#fff;border-color:#fff}
-    @media(max-width:850px){.hero-grid,.two-col{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.nav-wrap{align-items:flex-start;padding-top:14px;padding-bottom:14px}.menu-toggle{display:block}.nav-links{display:none;width:100%;padding:8px 0 2px}.nav-links.open{display:flex}.nav-wrap{flex-wrap:wrap}.nav-links a{width:calc(50% - 5px)}}
-    @media(max-width:600px){.container{width:min(100% - 28px,1120px)}.hero{padding:55px 0}.section{padding:55px 0}.grid,.grid.two,.steps,.field-row{grid-template-columns:1fr}.hero-card{padding:20px}.access-tools{right:8px;bottom:8px}.nav-links a{width:100%}.demo-body{padding:17px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-  </style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NUMATHCO: experiencias narrativas para explorar, resolver y crear problemas matemáticos.">
+  <title>NUMATHCO · MathstorIA</title>
+  <link rel="stylesheet" href="css/main.css">
+  <script defer src="js/mathstoria.js"></script>
 </head>
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header class="site-header">
-    <div class="nav-wrap">
-      <a class="brand" href="#inicio" aria-label="NUMATHCO, inicio"><span class="brand-mark">N</span> NUMATHCO</a>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menú</button>
-      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
-        <a href="#propuesta">La propuesta</a><a href="#mathstoria">MathstorIA</a><a href="#mathiverse">Mathiverse</a><a href="#experiencia">Experiencia</a><a href="#comunidad">Comunidad</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="contenido">
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">Un ecosistema para pensar matemáticamente</div>
-          <h1>Resolver para comprender. Crear para descubrir.</h1>
-          <p class="lead">NUMATHCO conecta las matemáticas recreativas, la imaginación y la exploración para transformar la resolución y la creación de problemas en experiencias de aprendizaje.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#experiencia">Explorar una aventura</a>
-            <a class="btn btn-outline" href="#mathiverse">Descubrir Mathiverse</a>
-          </div>
-        </div>
-        <aside class="hero-card" aria-label="Idea central de NUMATHCO">
-          <div class="eyebrow">Una misma experiencia, distintos caminos</div>
-          <div class="equation">Explorar → Resolver → Crear</div>
-          <p>Un entorno donde los problemas pueden nacer de una historia, evolucionar con las decisiones de quien aprende y convertirse en nuevos desafíos para otras personas.</p>
-          <span class="tag">Matemáticas recreativas</span><span class="tag">Narrativa</span><span class="tag">Aprendizaje colectivo</span>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" id="propuesta">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">01 · La propuesta</div>
-          <h2>Una comunidad que aprende creando</h2>
-          <p>NUMATHCO se concibe como un ecosistema digital de exploración matemática. Su propósito es facilitar experiencias en las que estudiantes, docentes, familias e investigadores puedan resolver, formular, transformar y compartir problemas.</p>
-        </div>
-        <div class="grid">
-          <article class="card"><div class="card-icon">◇</div><h3>Matemática recreativa</h3><p>Juegos, enigmas, construcciones y desafíos que despiertan preguntas y conectan ideas matemáticas.</p></article>
-          <article class="card"><div class="card-icon">↗</div><h3>Resolver y crear</h3><p>La resolución no es el final: una estrategia, una variación o una nueva condición pueden dar origen a otro problema.</p></article>
-          <article class="card"><div class="card-icon">◎</div><h3>Aprendizaje compartido</h3><p>Las experiencias pueden documentarse, adaptarse y circular entre personas y contextos educativos.</p></article>
-        </div>
-        <p class="principle">Compartir para aprender.</p>
-      </div>
-    </section>
-
-    <section class="section alt" id="mathstoria">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">02 · Laboratorio narrativo y heurístico</div>
-          <h2>MathstorIA: un agente que acompaña el pensamiento</h2>
-          <p>MathstorIA no se plantea como una ventana de chat que entrega respuestas. Es un entorno guiado por un motor pedagógico que organiza la experiencia, propone preguntas, ofrece pistas graduadas y acompaña la resolución y la creación de problemas.</p>
-        </div>
-        <div class="two-col">
-          <article class="card mode-card">
-            <span class="tag">Modo docente / investigador</span>
-            <h3>Diseñar una experiencia controlada</h3>
-            <p>Configurar el dominio matemático, el nivel, el escenario narrativo, los objetivos, las fases heurísticas y el grado de intervención del agente. La experiencia puede revisarse antes de compartirla.</p>
-            <ul class="list-clean"><li>Diseño y edición de aventuras.</li><li>Secuencia pedagógica configurable.</li><li>Revisión de contenidos antes de su uso.</li><li>Consulta posterior de producciones, con protección de datos.</li></ul>
-          </article>
-          <article class="card mode-card student">
-            <span class="tag">Modo estudiante / explorador</span>
-            <h3>Explorar y construir una aventura</h3>
-            <p>Entrar en una aventura preparada por el docente o iniciar una exploración propia. Las decisiones de quien aprende modifican el recorrido y pueden abrir nuevos problemas.</p>
-            <ul class="list-clean"><li>Historias y misiones matemáticas.</li><li>Preguntas orientadoras y pistas.</li><li>Distintas estrategias de resolución.</li><li>Creación de un desafío para otro explorador.</li></ul>
-          </article>
-        </div>
-        <div class="callout" style="margin-top:22px">
-          <strong>Una arquitectura, dos modalidades.</strong>
-          <p style="margin:5px 0 0;color:#315d57">Ambos modos utilizan el mismo motor pedagógico. Cambian los permisos, la configuración y la interfaz disponible, no la lógica didáctica central.</p>
-        </div>
-        <h3 style="margin-top:38px">El recorrido heurístico</h3>
-        <div class="steps" aria-label="Fases pedagógicas">
-          <div class="step"><b>Fase 1</b><span>Análisis</span><p class="small-note">Comprender datos, condiciones, contexto y pregunta.</p></div>
-          <div class="step"><b>Fase 2</b><span>Exploración</span><p class="small-note">Probar casos, representar, comparar y buscar estrategias.</p></div>
-          <div class="step"><b>Fase 3</b><span>Verificación</span><p class="small-note">Contrastar resultados y revisar la coherencia.</p></div>
-          <div class="step"><b>Fase 4</b><span>Creación</span><p class="small-note">Reformular, transformar o inventar un nuevo problema.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="mathiverse">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">03 · Exploración matemática</div>
-          <h2>Mathiverse: cinco universos conectados</h2>
-          <p>Un laboratorio de experiencias matemáticas recreativas. Cada universo ofrece una puerta de entrada, pero las ideas pueden cruzarse entre dominios.</p>
-        </div>
-        <div class="grid">
-          <article class="card universe-card" data-symbol="△"><div class="domain">Universo 01</div><h3>Geoverse</h3><p>Formas, geometría, construcciones, relaciones espaciales, simetría y visualización.</p><span class="tag">Espacio y forma</span></article>
-          <article class="card universe-card" data-symbol="↔"><div class="domain">Universo 02</div><h3>Metriverse</h3><p>Magnitudes, medidas, estimación, unidades, longitudes, áreas, volúmenes, masa y tiempo.</p><span class="tag">Medida</span></article>
-          <article class="card universe-card" data-symbol="◌"><div class="domain">Universo 03</div><h3>AleatoriaVerse</h3><p>Azar, probabilidad, estadística, experimentación y lectura crítica de datos.</p><span class="tag">Datos y azar</span></article>
-          <article class="card universe-card" data-symbol="∞"><div class="domain">Universo 04</div><h3>NumeriaVerse</h3><p>Números, operaciones, patrones, relaciones numéricas y estrategias de cálculo.</p><span class="tag">Pensamiento numérico</span></article>
-          <article class="card universe-card" data-symbol="ƒ"><div class="domain">Universo 05</div><h3>VariacionVerse</h3><p>Cambio, regularidades, funciones, relaciones y pensamiento variacional y algebraico.</p><span class="tag">Cambio y relaciones</span></article>
-          <article class="card universe-card" data-symbol="文"><div class="domain">Dimensión transversal</div><h3>DNL y lenguas</h3><p>Explorar y aprender matemáticas mediante otras lenguas, con apoyos lingüísticos y representaciones accesibles.</p><span class="tag">Matemáticas en contexto</span></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt" id="experiencia">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">04 · Prototipo interactivo</div>
-          <h2>Primera aventura: el misterio de la superficie perdida</h2>
-          <p>Esta demostración permite recorrer las fases pedagógicas con una situación de geometría y medida. Las intervenciones están preprogramadas: todavía no hay conexión con un modelo de IA ni almacenamiento en servidor.</p>
-        </div>
-        <div class="demo">
-          <div class="demo-head"><div><strong>MathstorIA · Aventura demostrativa</strong><br><small>La plaza circular</small></div><span class="status">Prototipo local</span></div>
-          <div class="demo-body">
-            <div class="phase-label" id="phaseLabel">Fase 1 · Análisis</div>
-            <div class="progress" aria-label="Progreso de la aventura"><span id="phaseProgress"></span></div>
-            <div class="prompt-box" id="storyText">La plaza central del pueblo ha perdido sus planos. La exploradora debe reconstruir el espacio circular para que vuelva a ser el lugar de encuentro. ¿Qué información necesitarías para calcular la superficie de la plaza?</div>
-            <div id="phaseContent">
-              <div class="field"><label for="studentAnswer">¿Qué datos o medidas serían necesarios?</label><textarea id="studentAnswer" placeholder="Por ejemplo: necesitaría conocer..."></textarea></div>
-            </div>
-            <div class="demo-actions">
-              <button class="btn btn-primary" id="advanceDemo">Continuar</button>
-              <button class="btn btn-soft" id="resetDemo">Reiniciar aventura</button>
-            </div>
-            <div class="feedback hidden" id="demoFeedback" role="status" aria-live="polite"></div>
-            <p class="small-note" style="margin-top:18px">La demostración no evalúa automáticamente la calidad matemática de una respuesta. Su función es mostrar la estructura de la interacción y el tipo de acompañamiento previsto.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="disenador">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">05 · Herramienta de diseño</div>
-          <h2>Diseña una aventura como docente</h2>
-          <p>Este pequeño configurador genera una ficha JSON descargable. Es el primer paso para estructurar los datos de MathstorIA: todavía no crea una aventura con IA, pero permite definirla de forma ordenada y reutilizable.</p>
-        </div>
-        <div class="two-col">
-          <div class="teacher-panel">
-            <div class="field"><label for="adventureTitle">Título de la aventura</label><input id="adventureTitle" value="El misterio de la superficie perdida" maxlength="90"></div>
-            <div class="field-row">
-              <div class="field"><label for="domain">Dominio matemático</label><select id="domain"><option value="geometry">Geometría</option><option value="measurement">Medida</option><option value="numbers">Números</option><option value="probability">Probabilidad y estadística</option><option value="variation">Variación</option></select></div>
-              <div class="field"><label for="level">Nivel educativo</label><select id="level"><option value="upper_primary">Primaria superior</option><option value="lower_secondary" selected>Secundaria básica</option><option value="upper_secondary">Secundaria superior</option><option value="open">Flexible / por definir</option></select></div>
-            </div>
-            <div class="field"><label for="mode">Modalidad</label><select id="mode"><option value="solve_and_create" selected>Resolver y crear</option><option value="solve">Resolver un problema</option><option value="create">Crear un problema</option></select></div>
-            <div class="field"><label for="scenario">Situación narrativa</label><textarea id="scenario">Una exploradora debe reconstruir la plaza circular de un pueblo a partir de las pistas que encuentra.</textarea></div>
-            <div class="field"><label for="goal">Objetivo de aprendizaje</label><textarea id="goal">Interpretar las medidas de un círculo, calcular su área y formular una variación del problema.</textarea></div>
-            <div class="field"><label for="support">Nivel de intervención del agente</label><select id="support"><option value="high">Acompañamiento frecuente</option><option value="medium" selected>Pistas graduadas</option><option value="low">Intervención mínima</option></select></div>
-            <button class="btn btn-primary" id="downloadConfig">Descargar configuración JSON</button>
-            <p class="small-note" id="configStatus" role="status" aria-live="polite" style="margin-top:10px"></p>
-          </div>
-          <div>
-            <h3>Vista previa de los datos</h3>
-            <pre class="json-preview" id="jsonPreview" aria-live="polite"></pre>
-            <p class="small-note">JSON es un formato de intercambio de datos. Más adelante, estas configuraciones podrán guardarse en una base de datos como Supabase y asociarse a docentes, clases o sesiones mediante permisos.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section alt" id="comunidad">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">06 · Participación responsable</div>
-          <h2>Una comunidad que se construye por etapas</h2>
-          <p>NUMATHCO propone una comunidad de aprendizaje; no presupone que exista ya una red de usuarios registrada. La colaboración se incorporará progresivamente, empezando por compartir y adaptar experiencias.</p>
-        </div>
-        <div class="grid">
-          <article class="card"><div class="card-icon">1</div><h3>Compartir</h3><p>Docentes publican aventuras; estudiantes comparten problemas y estrategias; investigadores documentan experiencias.</p></article>
-          <article class="card"><div class="card-icon">2</div><h3>Colaborar</h3><p>Las personas comentan, adaptan y proponen nuevas versiones de una aventura o secuencia didáctica.</p></article>
-          <article class="card"><div class="card-icon">3</div><h3>Co-crear</h3><p>La comunidad desarrolla colecciones, escenarios narrativos y objetos matemáticos compartidos.</p></article>
-        </div>
-        <div class="callout" style="margin-top:22px">
-          <strong>Privacidad desde el diseño.</strong>
-          <p style="margin:5px 0 0;color:#315d57">En las primeras versiones no se solicitarán datos personales de estudiantes ni se crearán perfiles públicos. Cuando se incorpore autenticación, se priorizarán códigos de clase, identificadores seudónimos, minimización de datos y separación entre uso educativo e investigación.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="arquitectura">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">07 · Cómo se hará realidad</div>
-          <h2>Una arquitectura que puede crecer</h2>
-          <p>La web actual es una primera capa visual e interactiva. La IA, la base de datos y la autenticación se incorporarán cuando el prototipo pedagógico esté probado.</p>
-        </div>
-        <div class="grid">
-          <article class="card"><h3>Frontend</h3><p>La interfaz que ve el usuario: páginas, formularios, aventuras y visualizaciones.</p><span class="tag">HTML · CSS · JavaScript</span></article>
-          <article class="card"><h3>Backend</h3><p>Coordina sesiones, permisos, reglas pedagógicas, validaciones y llamadas al modelo de IA.</p><span class="tag">Funciones de servidor</span></article>
-          <article class="card"><h3>Base de datos</h3><p>Organiza perfiles, aventuras, configuraciones, sesiones, interacciones y creaciones.</p><span class="tag">Supabase / PostgreSQL</span></article>
-        </div>
-        <div class="callout" style="margin-top:20px">
-          <strong>Principio técnico clave:</strong>
-          <p style="margin:5px 0 0;color:#315d57">La clave de acceso a la API de IA nunca estará en el JavaScript público del navegador. Las solicitudes pasarán por un backend que aplicará las reglas pedagógicas y de seguridad.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div><a class="brand" href="#inicio"><span class="brand-mark">N</span> NUMATHCO</a><p style="margin-top:14px">Resolver para comprender. Crear para descubrir. Compartir para aprender.</p></div>
-      <div><p><strong>Primera versión · Prototipo</strong><br>Diseñado para crecer de forma modular, accesible y responsable.</p><p class="small-note" style="color:#b9c6d9">© NUMATHCO · Proyecto en desarrollo</p></div>
-    </div>
-  </footer>
-
-  <div class="access-tools" aria-label="Herramientas de accesibilidad">
-    <button id="fontDown" aria-label="Reducir tamaño del texto">A−</button>
-    <button id="fontUp" aria-label="Aumentar tamaño del texto">A+</button>
-    <button id="contrast" aria-pressed="false" aria-label="Activar contraste alto">◐</button>
+<header class="site-header">
+  <a class="brand" href="#inicio" aria-label="NUMATHCO inicio"><span class="brand-mark">N</span><span>NUMATHCO<small>Matemáticas para explorar</small></span></a>
+  <nav aria-label="Navegación principal"><a href="#mathstoria">MathstorIA</a><a href="#universos">Mathiverse</a><a href="#filosofia">Nuestra filosofía</a></nav>
+  <a class="header-cta" href="#aventura">Entrar en la aventura <span>↗</span></a>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-copy">
+    <p class="eyebrow">COMUNIDAD MATEMÁTICA RECREATIVA DIGITAL</p>
+    <h1>Las matemáticas<br><em>también se viven.</em></h1>
+    <p class="hero-lead">Un territorio para imaginar, investigar, resolver y crear problemas matemáticos. Cada pregunta abre un camino; cada estrategia, una posibilidad.</p>
+    <div class="hero-actions"><a class="button primary" href="#aventura">Explorar una aventura <span>→</span></a><a class="text-link" href="#mathstoria">Descubrir MathstorIA</a></div>
+    <div class="hero-note"><span class="live-dot"></span> Un prototipo en construcción: explora la primera experiencia demostrativa.</div>
   </div>
-
-  <script>
-    // Navegación móvil
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-    });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    }));
-
-    // Aventura demostrativa: secuencia fija, sin conexión a IA.
-    const demoSteps = [
-      {
-        phase:'Fase 1 · Análisis',
-        story:'La plaza central del pueblo ha perdido sus planos. La exploradora debe reconstruir el espacio circular para que vuelva a ser el lugar de encuentro. ¿Qué información necesitarías para calcular la superficie de la plaza?',
-        label:'¿Qué datos o medidas serían necesarios?',
-        placeholder:'Por ejemplo: necesitaría conocer...',
-        hint:'Piensa en qué medida permite describir el tamaño de un círculo. ¿Necesitas el contorno o una distancia desde el centro hasta el borde?',
-        feedback:'Has iniciado el análisis. En esta fase interesa distinguir los datos conocidos, los que faltan y la pregunta matemática. Una posible información necesaria es el radio o el diámetro.'
-      },
-      {
-        phase:'Fase 2 · Exploración',
-        story:'La exploradora encuentra una marca en el centro y otra en el borde de la plaza. En el plano provisional aparece un radio de 4 metros. ¿Cómo podrías representar o explorar la superficie antes de calcularla?',
-        label:'Describe una estrategia de exploración.',
-        placeholder:'Podría hacer un dibujo, comparar con...',
-        hint:'Puedes dibujar el círculo, compararlo con un cuadrado o recordar la relación entre radio y área.',
-        feedback:'Una estrategia posible es representar el círculo, señalar el radio y relacionar el área con π × r². También puedes explorar qué sucede si cambia el radio.'
-      },
-      {
-        phase:'Fase 3 · Verificación',
-        story:'La exploradora calcula el área con un radio de 4 metros y obtiene aproximadamente 50,27 m². Antes de reconstruir la plaza, debe comprobar si el resultado tiene sentido.',
-        label:'¿Cómo verificarías el resultado?',
-        placeholder:'Comprobaría el cálculo mediante...',
-        hint:'Revisa las unidades, la operación y una estimación razonable. Recuerda que el área se expresa en unidades cuadradas.',
-        feedback:'La expresión es A = π × 4² = 16π ≈ 50,27 m². La unidad m² es coherente porque estamos midiendo una superficie.'
-      },
-      {
-        phase:'Fase 4 · Creación',
-        story:'La plaza ha sido reconstruida. Ahora el pueblo quiere diseñar una segunda plaza. La exploradora te invita a crear un nuevo desafío que conserve una idea matemática, pero cambie alguna condición.',
-        label:'Crea una variación del problema.',
-        placeholder:'¿Qué pasaría si el radio se duplicara? ¿Y si se conociera el área y hubiera que encontrar el radio?',
-        hint:'Puedes cambiar el dato conocido, la incógnita, una condición o el contexto narrativo.',
-        feedback:'Has llegado a la fase de creación. Una variación posible es duplicar el radio y estudiar cómo cambia el área. Si el radio pasa de 4 m a 8 m, el área se multiplica por cuatro.'
-      }
-    ];
-    let demoIndex = 0;
-    function renderDemo(){
-      const step = demoSteps[demoIndex];
-      document.getElementById('phaseLabel').textContent = step.phase;
-      document.getElementById('phaseProgress').style.width = `${(demoIndex+1)*25}%`;
-      document.getElementById('storyText').textContent = step.story;
-      document.getElementById('phaseContent').innerHTML = `<div class="field"><label for="studentAnswer">${step.label}</label><textarea id="studentAnswer" placeholder="${step.placeholder.replaceAll('"','&quot;')}"></textarea></div>`;
-      document.getElementById('demoFeedback').classList.add('hidden');
-      document.getElementById('advanceDemo').textContent = demoIndex === 3 ? 'Finalizar aventura' : 'Continuar';
-    }
-    document.getElementById('advanceDemo').addEventListener('click', () => {
-      const feedback = document.getElementById('demoFeedback');
-      const answer = document.getElementById('studentAnswer').value.trim();
-      if(!answer){
-        feedback.textContent = 'Escribe primero una idea, aunque sea provisional. La exploración también incluye probar y revisar.';
-        feedback.className = 'feedback warn';
-        return;
-      }
-      feedback.textContent = demoSteps[demoIndex].feedback;
-      feedback.className = 'feedback';
-      if(demoIndex < 3){
-        demoIndex++;
-        renderDemo();
-        document.getElementById('demoFeedback').textContent = 'Has avanzado a la siguiente fase. La respuesta anterior queda como parte de tu recorrido en esta demostración.';
-        document.getElementById('demoFeedback').className = 'feedback';
-      }else{
-        document.getElementById('advanceDemo').textContent = 'Aventura completada';
-        document.getElementById('advanceDemo').disabled = true;
-      }
-    });
-    document.getElementById('resetDemo').addEventListener('click', () => {
-      demoIndex = 0;
-      document.getElementById('advanceDemo').disabled = false;
-      renderDemo();
-    });
-    renderDemo();
-
-    // Constructor de configuración: genera JSON descargable, no guarda datos personales.
-    const configFields = ['adventureTitle','domain','level','mode','scenario','goal','support'];
-    function makeConfig(){
-      return {
-        schema_version:'1.0',
-        adventure_id:'adventure_surface_001',
-        title:document.getElementById('adventureTitle').value.trim(),
-        domain:document.getElementById('domain').value,
-        educational_level:document.getElementById('level').value,
-        mode:document.getElementById('mode').value,
-        narrative:{scenario:document.getElementById('scenario').value.trim()},
-        learning_objective:document.getElementById('goal').value.trim(),
-        pedagogical_sequence:['analysis','exploration','verification','creation'],
-        agent_support:document.getElementById('support').value,
-        status:'draft',
-        ai_enabled:false
-      };
-    }
-    function updatePreview(){
-      document.getElementById('jsonPreview').textContent = JSON.stringify(makeConfig(),null,2);
-    }
-    configFields.forEach(id => document.getElementById(id).addEventListener('input',updatePreview));
-    document.getElementById('downloadConfig').addEventListener('click', () => {
-      const config = makeConfig();
-      if(!config.title || !config.narrative.scenario || !config.learning_objective){
-        document.getElementById('configStatus').textContent = 'Completa el título, la situación narrativa y el objetivo antes de descargar.';
-        return;
-      }
-      const blob = new Blob([JSON.stringify(config,null,2)],{type:'application/json'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'numathco-aventura.json'; a.click();
-      URL.revokeObjectURL(url);
-      document.getElementById('configStatus').textContent = 'Configuración JSON descargada. Puedes incorporarla a la carpeta data/adventures de tu repositorio.';
-    });
-    updatePreview();
-
-    // Accesibilidad: tamaño de texto y contraste.
-    let fontSize = 16;
-    document.getElementById('fontUp').addEventListener('click', () => {
-      fontSize = Math.min(21,fontSize+1);
-      document.documentElement.style.setProperty('--fs',fontSize+'px');
-    });
-    document.getElementById('fontDown').addEventListener('click', () => {
-      fontSize = Math.max(14,fontSize-1);
-      document.documentElement.style.setProperty('--fs',fontSize+'px');
-    });
-    document.getElementById('contrast').addEventListener('click', e => {
-      const enabled = document.body.classList.toggle('high-contrast');
-      e.currentTarget.setAttribute('aria-pressed',String(enabled));
-    });
-  </script>
-</body>
-</html>
+  <div class="hero-art" aria-label="Ilustración de un mundo fantástico con una ciudad circular y caminos geométricos">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="moon"></div>
+    <div class="floating-symbol symbol-a">π</div><div class="floating-symbol symbol-b">△</div><div class="floating-symbol symbol-c">∞</div>
+    <div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+    <div class="world-platform"><div class="town-ring"><span class="tower tower-one"></span><span class="tower tower-two"></span><span class="tower tower-three"></span><span class="tree tree-one"></span><span class="tree tree-two"></span><span class="plaza"></span></div></div>
+    <div class="art-label"><span>01 / GEOMETRÍA</span><strong>El mundo de las formas</strong></div>
+  </div>
+</section>
+<section class="intro-strip" id="filosofia"><div><span class="strip-number">01</span><p><strong>Resolver</strong> para comprender.</p></div><div><span class="strip-number">02</span><p><strong>Crear</strong> para descubrir.</p></div><div><span class="strip-number">03</span><p><strong>Compartir</strong> para aprender.</p></div></section>
+<section class="section mathstoria-section" id="mathstoria">
+  <div class="section-heading"><div><p class="eyebrow">LABORATORIO NARRATIVO</p><h2>Mathstor<span>IA</span></h2></div><p>Una aventura no es solo una historia con un ejercicio dentro. Es un entorno donde las decisiones del explorador hacen avanzar la narración y activan maneras de pensar matemáticamente.</p></div>
+  <div class="feature-grid"><article class="feature-card feature-dark"><span class="feature-icon">✧</span><h3>Un mundo por descubrir</h3><p>Personajes, lugares, enigmas y misiones que despiertan preguntas.</p></article><article class="feature-card"><span class="feature-icon">⌘</span><h3>Un pensamiento en movimiento</h3><p>Analizar, explorar, verificar y volver a imaginar el problema.</p></article><article class="feature-card"><span class="feature-icon">◇</span><h3>Crear nuevos desafíos</h3><p>Transformar una situación y diseñar problemas para otros exploradores.</p></article></div>
+</section>
+<section class="adventure-section" id="aventura">
+  <div class="adventure-top"><div><p class="eyebrow">AVENTURA DEMOSTRATIVA · GEOVERSE</p><h2>El misterio de la<br><em>superficie perdida</em></h2><p class="adventure-intro">La antigua plaza de Lúmina ha quedado cubierta por la niebla. Sus habitantes conservan fragmentos de un plano, pero nadie recuerda cómo calcular el espacio que deben reconstruir.</p></div><div class="chapter-stamp"><span>CAPÍTULO</span><strong>01</strong><small>La plaza dormida</small></div></div>
+  <div class="adventure-layout">
+    <aside class="quest-panel"><div class="quest-map"><div class="map-path"></div><span class="map-node node-one active">✦</span><span class="map-node node-two">Ⅱ</span><span class="map-node node-three">Ⅲ</span><span class="map-node node-four">◇</span><span class="map-compass">N</span></div><p class="panel-kicker">TU RECORRIDO</p><ol class="quest-list"><li class="current"><span>01</span><div><strong>La plaza dormida</strong><small>Comprender el misterio</small></div></li><li><span>02</span><div><strong>Las pistas de piedra</strong><small>Explorar estrategias</small></div></li><li><span>03</span><div><strong>La prueba del guardián</strong><small>Verificar una idea</small></div></li><li><span>04</span><div><strong>Un nuevo mapa</strong><small>Crear un desafío</small></div></li></ol><div class="mode-switch"><label for="modeSelect">Modo de exploración</label><select id="modeSelect"><option value="hybrid">Exploración + guía</option><option value="guided">Recorrido guiado</option><option value="free">Exploración libre</option></select></div></aside>
+    <div class="story-panel">
+      <div class="story-scene"><div class="scene-stars">✦　·　　 ✧　　 ·　✦</div><div class="scene-silhouette"><div class="scene-hill"></div><div class="scene-city"><i></i><i></i><i></i><b></b></div><div class="scene-circle"></div></div><div class="scene-caption"><span>VALLE DE LÚMINA</span><strong>Donde comienza el camino</strong></div></div>
+      <div class="story-content"><div class="story-meta"><span class="character-avatar">E</span><div><strong>Elara, guardiana de Lúmina</strong><small>Custodia de los antiguos planos</small></div><span class="phase-pill" id="phasePill">FASE 01 · ANÁLISIS</span></div>
+        <div class="story-text" id="storyText" aria-live="polite"><p>«Has llegado justo a tiempo, viajero. La plaza central de Lúmina debe reconstruirse antes de la próxima luna. Sabemos que tenía forma circular, pero el plano se ha perdido.»</p><p>Elara despliega un fragmento de pergamino. En él aparece una inscripción: <strong>“El círculo guarda su medida en la distancia desde el centro hasta el borde”.</strong></p><p class="question">¿Qué información crees que necesitamos averiguar para reconstruir la superficie de la plaza?</p></div>
+        <div class="response-area"><label for="studentResponse">Tu cuaderno de exploración</label><textarea id="studentResponse" rows="3" placeholder="Escribe tu hipótesis, una pregunta o una estrategia..."></textarea><div class="response-tools"><button class="button secondary" id="hintBtn" type="button">Pedir una pista <span>✧</span></button><button class="button primary" id="respondBtn" type="button">Compartir mi idea <span>→</span></button></div><p class="feedback" id="feedback" role="status">No hay una única manera de comenzar. Puedes escribir una idea, pedir una pista o explorar el mapa.</p></div>
+        <div class="story-footer"><span id="stepCounter">MOMENTO 1 DE 4</span><button class="next-link" id="nextBtn" type="button" disabled>Continuar cuando estés preparado →</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="creation-card"><div class="creation-symbol">◇</div><div><p class="eyebrow">EL FINAL TAMBIÉN ES UN COMIENZO</p><h3>¿Y si inventas el siguiente misterio?</h3><p>Al terminar la aventura podrás cambiar los datos, transformar la condición o crear un nuevo problema para otro explorador.</p></div><button class="button outline" id="creationBtn" type="button">Abrir taller de creación <span>↗</span></button></div>
+  <div class="journal" id="journal"><div class="journal-head"><div><p class="eyebrow">MEMORIA DE LA AVENTURA</p><h3>Cuaderno del explorador</h3></div><span class="journal-count" id="journalCount">0 registros</span></div><div id="journalEntries" class="journal-empty">Tus hipótesis, estrategias y descubrimientos aparecerán aquí.</div></div>
+  <div class="creation-workshop" id="creationWorkshop" hidden><div class="workshop-head"><div><p class="eyebrow">TALLER DE CREACIÓN</p><h3>Construye un nuevo desafío</h3></div><button id="closeWorkshop" class="close-button" type="button" aria-label="Cerrar taller">×</button></div><p>Parte de la plaza circular y transforma algún elemento para crear un problema diferente.</p><label for="creationPrompt">¿Qué cambiarías o qué nueva pregunta plantearías?</label><textarea id="creationPrompt" rows="3" placeholder="Por ejemplo: ¿qué ocurriría si la plaza tuviera el doble de radio...? "></textarea><button class="button primary" id="saveCreation" type="button">Guardar mi propuesta</button><p class="feedback" id="creationFeedback" role="status"></p></div>
+</section>
+<section class="universes" id="universos"><div class="section-heading"><div><p class="eyebrow">MATHIVERSE</p><h2>Cinco puertas<br>al pensamiento matemático</h2></div><p>Universos conectados para explorar distintas ideas matemáticas mediante experiencias, construcciones y desafíos.</p></div><div class="universe-grid"><article><span class="universe-no">01</span><div class="universe-shape shape-geo">△</div><h3>Geoverse</h3><p>Formas, espacio, geometría y construcciones.</p></article><article><span class="universe-no">02</span><div class="universe-shape shape-metric">↔</div><h3>Metriverse</h3><p>Magnitudes, medidas, estimación y relaciones.</p></article><article><span class="universe-no">03</span><div class="universe-shape shape-random">◌</div><h3>AleatoriaVerse</h3><p>Azar, probabilidad y pensamiento estadístico.</p></article><article><span class="universe-no">04</span><div class="universe-shape shape-number">∞</div><h3>NumeriaVerse</h3><p>Números, operaciones y patrones.</p></article><article><span class="universe-no">05</span><div class="universe-shape shape-variation">∿</div><h3>VariacionVerse</h3><p>Cambio, regularidades y pensamiento algebraico.</p></article></div></section>
+<section class="closing"><p class="eyebrow">NUMATHCO · EN CONSTRUCCIÓN</p><h2>Una comunidad se construye<br><em>explorando juntos.</em></h2><p>Esta experiencia es un primer prototipo. Las respuestas pedagógicas actuales son demostrativas y todavía no están conectadas a un modelo de inteligencia artificial ni guardan datos en un servidor.</p><a href="#inicio" class="text-link">Volver al inicio ↑</a></section>
+</main>
+<footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">N</span><span>NUMATHCO<small>Resolver · Crear · Compartir</small></span></a><span>Prototipo educativo · Versión 2.0</span></footer>
+</body></html>
