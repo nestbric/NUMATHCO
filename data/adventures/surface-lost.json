@@ -1,0 +1,20 @@
+
+{
+  "id": "surface-lost",
+  "title": "El misterio de la superficie perdida",
+  "domain": "geometry",
+  "educational_level": "lower_secondary",
+  "mode": "solve_and_create",
+  "pedagogical_sequence": [
+    "analysis",
+    "exploration",
+    "verification",
+    "creation"
+  ],
+  "narrative": {
+    "setting": "Una antigua plaza circular",
+    "mission": "Reconstruir la superficie de la plaza",
+    "challenge": "Determinar qué información geométrica necesitamos"
+  },
+  "ai_enabled": false
+}
