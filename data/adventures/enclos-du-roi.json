@@ -1,1 +1,66 @@
-
+{
+  "id": "enclos-du-roi",
+  "version": "3.0",
+  "title": "El enigma del recinto real",
+  "universe": "NumeriaVerse",
+  "domain": "Perímetro, área, optimización y números enteros",
+  "level": "Secundaria",
+  "language": "es",
+  "narrative": {
+    "world": "Valle de Lúmina",
+    "guide": "Elara",
+    "intro": "En el Valle de Lúmina, el rey quiere construir un recinto rectangular para sus ovejas. El archivo real conserva una única cuerda de 22 metros. La encargada de las mediciones solo trabaja con longitudes enteras. El plano debe aprovechar toda la cuerda y ofrecer la mayor superficie posible.",
+    "challenge": "¿Qué dimensiones debe tener el recinto para que su superficie sea máxima?"
+  },
+  "constraints": {
+    "perimeter_m": 22,
+    "side_lengths": "positive integers",
+    "shape": "rectangle",
+    "objective": "maximize area"
+  },
+  "phases": [
+    {
+      "id": "analyse",
+      "title": "Una petición del reino",
+      "prompt": "Elara te entrega el plano incompleto. Antes de calcular, identifica la información que ofrece el relato y aquello que todavía debemos averiguar.",
+      "question": "¿Qué datos y condiciones debemos respetar?",
+      "guide": "Antes de calcular, observemos: ¿qué sabemos y qué necesitamos averiguar?",
+      "hint": "Distingue la forma del recinto, la longitud total de la cuerda y la condición sobre las medidas de los lados.",
+      "goal": "Identificar datos, condiciones, incógnita y representación de la situación."
+    },
+    {
+      "id": "explore",
+      "title": "Probar caminos posibles",
+      "prompt": "La cuerda rodea todo el rectángulo. Explora parejas de longitudes enteras que puedan formar el recinto y compara las superficies que producen.",
+      "question": "¿Qué parejas de lados permiten utilizar exactamente los 22 metros?",
+      "guide": "No necesitas adivinar. Construye varios casos, registra sus áreas y busca un patrón.",
+      "hint": "Si el perímetro es 22 m, la suma de dos lados contiguos debe ser 11 m. Prueba parejas como 1 y 10, 2 y 9…",
+      "goal": "Ensayar casos, organizar datos y comparar áreas."
+    },
+    {
+      "id": "verify",
+      "title": "El plano debe resistir la prueba",
+      "prompt": "Has encontrado una posible solución. Ahora comprueba que respeta todas las condiciones y explica por qué no existe otra pareja entera que produzca una superficie mayor.",
+      "question": "¿Cómo puedes justificar que tu propuesta es máxima?",
+      "guide": "Una respuesta matemática no termina con un resultado: necesita razones que podamos comprobar.",
+      "hint": "Compara las parejas enteras cuya suma es 11. Observa qué ocurre cuando los dos lados se aproximan entre sí.",
+      "goal": "Verificar las condiciones y justificar la maximalidad."
+    },
+    {
+      "id": "create",
+      "title": "Una nueva misión para el reino",
+      "prompt": "El archivo real quiere conservar tu descubrimiento, pero también necesita una nueva misión para otros exploradores. Cambia una condición o transforma la pregunta.",
+      "question": "¿Qué nuevo problema podrías formular a partir de esta situación?",
+      "guide": "Puedes cambiar la longitud de la cuerda, permitir medidas decimales, modificar la forma o fijar una superficie objetivo.",
+      "hint": "Prueba a invertir la pregunta: si el rey quiere una superficie determinada, ¿qué dimensiones serían posibles?",
+      "goal": "Reformular y crear un problema matemático relacionado."
+    }
+  ],
+  "solution_reference": {
+    "dimensions_m": [5, 6],
+    "area_m2": 30,
+    "explanation": "Para lados enteros positivos a y b, 2(a+b)=22, por tanto a+b=11. Las parejas no ordenadas posibles son (1,10), (2,9), (3,8), (4,7) y (5,6). Sus áreas son 10, 18, 24, 28 y 30 m². La mayor es 30 m², con lados de 5 m y 6 m."
+  },
+  "pedagogical_notes": "La experiencia propone un recorrido heurístico de análisis, exploración, verificación y creación. La guía narrativa ofrece preguntas y pistas graduadas, pero no sustituye la actividad matemática del estudiante.",
+  "technical_status": "Prototipo local en navegador. La aventura se carga desde este archivo JSON. No incluye llamadas a IA, cuentas, sincronización ni almacenamiento en servidor."
+}
